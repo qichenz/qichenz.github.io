@@ -178,6 +178,39 @@ body { position: relative; }
   white-space: nowrap;
 }
 
+/* home page, while the boombox plays: what is playing, in the top left-hand corner - across from the
+   light/dark switch, level with it, as tall and as round as it is, and as far from the left-hand
+   edge as the switch is from the right; in the footer's type. It is a strip of frosted glass: the
+   wall is blurred behind this strip and nowhere else, so that the line reads easily against the
+   bricks. The strip ends at the middle of the window and never reaches past it; the line is longer
+   than that, so it scrolls through from right to left without a break for as long as the music
+   plays, and fades out towards the strip's right-hand end. It fades in with the music and out when
+   it stops (home.js gives it .is-on; and .is-short on a window so wide that the whole line fits in
+   half of it: there it stands still). */
+.now-playing {
+  position: absolute; z-index: 5; left: 14px; top: 14px; margin: 0; pointer-events: none; box-sizing: border-box;
+  max-width: calc(50vw - 14px); height: 18px; padding: 0 0 0 10px; border-radius: 999px; overflow: hidden;
+  background: none; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  color: var(--bar);
+  font-size: clamp(11px, 1.7vw, 12px);
+  line-height: 18px;
+  white-space: nowrap;
+  opacity: 0; transition: opacity 1.2s ease;
+}
+.now-playing.is-on { opacity: 1; }
+.np-clip { display: block; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 4.5em), transparent calc(100% - .6em));
+          mask-image: linear-gradient(to right, #000 calc(100% - 4.5em), transparent calc(100% - .6em)); }
+.np-run { display: inline-flex; vertical-align: top; animation: np-scroll 26s linear infinite paused; }
+.np-run span { padding-right: 4em; }
+.now-playing.is-on .np-run { animation-play-state: running; }
+@keyframes np-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.now-playing.is-short { padding-right: 10px; }
+.now-playing.is-short .np-clip { -webkit-mask-image: none; mask-image: none; }
+.now-playing.is-short .np-run { animation: none; }
+.now-playing.is-short .np-run span { padding-right: 0; }
+.now-playing.is-short .np-run span + span { display: none; }
+
 /* each book is one rendered image: spine, top cover and page edges */
 .book { position: absolute; display: block; }
 .book img { display: block; width: 100%; height: auto; }
@@ -329,6 +362,7 @@ body { position: relative; }
   .cat.is-purring .cat-purr { animation: none; opacity: .95; }
   .bb-reel { animation: none; }
   .wave i { animation: none; transform: scaleY(var(--h, 1)); }
+  .np-run { animation: none; }
   .bb-key, .bb-key-shade { transition: none; }
   button.postcard.is-barking img { animation: none; }
   .card-turn { transition: none; }
