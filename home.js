@@ -277,8 +277,21 @@
       bar.style.animationDelay = (-1.3*Math.abs(Math.sin(n*3.3))).toFixed(2) + 's';
       wave.appendChild(bar);
     }
+    // the line in the top left-hand corner saying what is playing (.now-playing in style.css): shown
+    // while the music plays. It scrolls, unless the window is so wide that the whole line fits in
+    // half of it (.is-short).
+    var nowPlaying = document.querySelector('.now-playing');
+    var npFit = function () {
+      if (!nowPlaying) return;
+      var line = nowPlaying.querySelector('.np-run span');
+      nowPlaying.classList.remove('is-short');
+      var room = window.innerWidth/2 - 14 - 20;                  // half the window, less the strip's margin and padding
+      if (line && line.getBoundingClientRect().width - parseFloat(getComputedStyle(line).paddingRight) <= room) nowPlaying.classList.add('is-short');
+    };
+    npFit(); window.addEventListener('resize', npFit);
     var deckSet = function (on) {
       shelf.classList.toggle('is-playing', on);
+      if (nowPlaying) nowPlaying.classList.toggle('is-on', on);
       deck.setAttribute('aria-pressed', on ? 'true' : 'false');
     };
     // the play key's own sound, quietly: a clunk as it goes down, a clack as it springs back up

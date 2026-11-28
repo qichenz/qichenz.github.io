@@ -4,6 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>qichenzhang.net</title>
+  <!-- the preview shown when this page is linked on social media or in a chat (title, blurb, picture):
+       Open Graph tags are read by Facebook, LinkedIn, iMessage, Slack, Discord etc.; twitter: tags by Twitter/X.
+       The picture is images/og-preview.jpg, the desk on the home page at 1200 x 630 -->
+  <meta name="description" content="Qichen Zhang's corner of the internet: past work, present interests, future theories, ceramics, and what I'm reading.">
+  <link rel="canonical" href="https://qichenzhang.net/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="qichenzhang.net">
+  <meta property="og:url" content="https://qichenzhang.net/">
+  <meta property="og:title" content="Qichen Zhang">
+  <meta property="og:description" content="Qichen Zhang's corner of the internet: past work, present interests, future theories, ceramics, and what I'm reading.">
+  <meta property="og:image" content="https://qichenzhang.net/images/og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A desk against a white brick wall: a stack of five books, a mug of coffee, a boombox, a napping tuxedo cat and a purple lava lamp, under a card that reads Qichen Zhang.">
+  <meta name="twitter:card" content="summary_large_image">
   <!-- tab icon: a plain circle in the lavender of the lit lava lamp -->
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -289,5 +304,9 @@
 
   <!-- footer: in the bottom right-hand corner of the page, in line with the light/dark switch above it (.site-footer in style.css) -->
   <footer class="site-footer">&copy; 2026 Qichen Zhang.</footer>
+  <!-- what the boombox is playing: a strip of frosted glass in the top left-hand corner, across from the light/dark
+       switch, only while the music plays. It ends at the middle of the window and the line scrolls through it
+       (.now-playing in style.css; home.js shows and hides it). The line is there twice so that the scroll can loop. -->
+  <p class="now-playing"><span class="np-clip"><span class="np-run"><span>&#9834;&#xFE0E; &quot;Lieder ohne Worte (Songs Without Words), Op. 67, No. 2 in F-sharp minor&quot; - Felix Mendelssohn</span><span aria-hidden="true">&#9834;&#xFE0E; &quot;Lieder ohne Worte (Songs Without Words), Op. 67, No. 2 in F-sharp minor&quot; - Felix Mendelssohn</span></span></span></p>
 </body>
 </html>
