@@ -8,6 +8,9 @@
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
   })(window,document,'script','dataLayer','GTM-MJB4BD7H');</script>
   <!-- End Google Tag Manager -->
+  <!-- GoatCounter: counts visits; the counter in the desk drawer on the home page shows its total (home.js) -->
+  <script data-goatcounter="https://qichen.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>qichenzhang.net</title>
@@ -61,6 +64,77 @@
       </div>
       <div class="books">
         <img class="desk" src="images/desk.webp" alt="">
+
+        <!-- the desk's left-hand drawer opens when clicked, with the sound of wood sliding (home.js), and a small
+             visitor counter pops up out of it; clicked again, the counter drops back in and the drawer shuts.
+             The drawer's front is the desk picture's own, shown a second time so that it can move; the counter's
+             number wheels are made by home.js. Placed over the drawer in the picture by .drawer in style.css. -->
+        <button class="drawer" type="button" aria-expanded="false" aria-label="Desk drawer: open it to see how many people have visited">
+          <span class="drawer-box"></span>
+          <span class="drawer-slide">
+            <span class="counter" aria-hidden="true"><span class="counter-label">visitors</span><span class="counter-digits"></span></span>
+            <!-- who lives in the drawer: a small grey wombat (our own drawing, soft and furry like the cat) that pops up
+                 beside the counter, waves, blinks, bobs and twitches its ears; one paw holds
+                 on to the edge of the drawer (.sprite-paw, in front of the board) -->
+            <svg class="sprite" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="wombat-coat" gradientUnits="userSpaceOnUse" cx="46" cy="54" r="88">
+                  <stop offset="0" stop-color="#b3b1af"/><stop offset=".55" stop-color="#8f8d8c"/><stop offset="1" stop-color="#6b696a"/>
+                </radialGradient>
+                <radialGradient id="wombat-muzzle" gradientUnits="userSpaceOnUse" cx="58" cy="90" r="27">
+                  <stop offset="0" stop-color="#c9c6c2"/><stop offset=".6" stop-color="#b4b1ae"/><stop offset="1" stop-color="#9a9896" stop-opacity="0"/>
+                </radialGradient>
+                <!-- fur: the edges broken up into fine hairs, then softened (as on the cat) -->
+                <filter id="wombat-fur" filterUnits="userSpaceOnUse" x="-10" y="-10" width="160" height="160">
+                  <feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="2" seed="12" result="hairs"/>
+                  <feDisplacementMap in="SourceGraphic" in2="hairs" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+                  <feGaussianBlur stdDeviation=".35"/>
+                </filter>
+                <filter id="wombat-soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3"/></filter>
+              </defs>
+              <g class="sprite-bob">
+                <!-- the waving arm, behind the body so the shoulder is hidden -->
+                <g class="sprite-arm" filter="url(#wombat-fur)">
+                  <path d="M104 108 C 119 106, 130 93, 132 68" fill="none" stroke="#3d3a3c" stroke-width="16" stroke-linecap="round"/>
+                  <path d="M104 108 C 119 106, 130 93, 132 68" fill="none" stroke="#8f8d8c" stroke-width="12.500" stroke-linecap="round"/>
+                  <path d="M126 64 v-4 M131.500 62.500 v-4 M137 64 v-4" fill="none" stroke="#3d3a3c" stroke-width="1.8" stroke-linecap="round"/>
+                </g>
+                <!-- small ears set low, at the corners of the head and leaning outwards; they twitch now and then -->
+                <g class="sprite-ear sprite-ear-l" filter="url(#wombat-fur)">
+                  <g transform="rotate(-32 17 37)">
+                    <ellipse cx="17" cy="37" rx="8" ry="10" fill="#7b797a" stroke="#3d3a3c" stroke-width="2"/>
+                    <ellipse cx="17.500" cy="38.500" rx="3.800" ry="5.500" fill="#b79c9e"/>
+                  </g>
+                </g>
+                <g class="sprite-ear sprite-ear-r" filter="url(#wombat-fur)">
+                  <g transform="rotate(32 103 37)">
+                    <ellipse cx="103" cy="37" rx="8" ry="10" fill="#7b797a" stroke="#3d3a3c" stroke-width="2"/>
+                    <ellipse cx="102.500" cy="38.500" rx="3.800" ry="5.500" fill="#b79c9e"/>
+                  </g>
+                </g>
+                <!-- head and shoulders: a broad head, flat on top and wider than it is tall, on a round body -->
+                <g filter="url(#wombat-fur)">
+                  <path d="M60 30 C 84 28, 104 33, 112 48 C 120 62, 119 86, 110 101 C 113 119, 104 138, 60 138 C 16 138, 7 119, 10 101 C 1 86, 0 62, 8 48 C 16 33, 36 28, 60 30 Z" fill="url(#wombat-coat)" stroke="#3d3a3c" stroke-width="2.2"/>
+                </g>
+                <ellipse cx="46" cy="44" rx="30" ry="7" fill="#dcdad6" opacity=".3" filter="url(#wombat-soft)"/>        <!-- light on its brow -->
+                <!-- the muzzle, only a little paler than the coat, and on it the wombat's big, wide nose -->
+                <ellipse cx="60" cy="92" rx="26" ry="17" fill="url(#wombat-muzzle)"/>
+                <rect x="41" y="73" width="38" height="19.500" rx="9.500" fill="#2e2a2b" stroke="#1d1a1b" stroke-width="1"/>
+                <ellipse cx="52" cy="77.500" rx="8" ry="2.200" fill="#fff" opacity=".25"/>
+                <path d="M50.500 86.500 q 2.200 1.800 4.400 0 M65 86.500 q 2.200 1.800 4.400 0" fill="none" stroke="#0e0c0d" stroke-width="1.500" stroke-linecap="round"/>
+                <path d="M60 92.500 V 97 M60 97 Q 55 101.500, 50.500 99 M60 97 Q 65 101.500, 69.500 99" fill="none" stroke="#3d3a3c" stroke-width="2" stroke-linecap="round"/>
+                <!-- small bright eyes set wide apart, which blink; a touch of pink on the cheeks -->
+                <g class="sprite-eyes">
+                  <circle cx="28" cy="68" r="4.200" fill="#17131a"/><circle cx="92" cy="68" r="4.200" fill="#17131a"/>
+                  <circle cx="29.500" cy="66.300" r="1.500" fill="#fff"/><circle cx="93.500" cy="66.300" r="1.500" fill="#fff"/>
+                </g>
+                <ellipse cx="18" cy="84" rx="6.500" ry="3.600" fill="#e8938c" opacity=".38"/><ellipse cx="102" cy="84" rx="6.500" ry="3.600" fill="#e8938c" opacity=".38"/>
+              </g>
+            </svg>
+            <span class="drawer-face"></span>
+            <span class="sprite-paw"></span>
+          </span>
+        </button>
 
         <!-- lava lamp: a photo with the wax redrawn in SVG so it can move -->
         <!-- a tiny wooden shelf on the wall above the cat, with a Sony boombox on it. The shelf is a
