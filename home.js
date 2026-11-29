@@ -254,6 +254,90 @@
     });
   }
 
+  // the desk's drawer opens when clicked (sounds/drawer-open.wav) and a counter pops up out of it showing
+  // how many different visitors the site has had; clicked again, the counter drops back in and the
+  // drawer shuts (sounds/drawer-close.wav). style.css does the moving (.drawer.is-open).
+  //
+  // The number is GoatCounter's total of visits to the whole site. The counting itself is done by
+  // GoatCounter's script in each page's <head>; here the total is only read. (For that, "allow using
+  // the visitor counter" must be ticked in GoatCounter's settings.)
+  // VISITS_BEFORE is added to what GoatCounter says: set it to the visitors the site had before the
+  // counter was put in (from Google Analytics, say).
+  var drawer = document.querySelector('.drawer');
+  if (drawer) {
+    var VISITS_URL = 'https://qichen.goatcounter.com/counter/TOTAL.json', VISITS_BEFORE = 0;
+    var WHEELS = 5;                                       // at least this many number wheels (more if the number needs them)
+    var FIGURES = '0123456789-';                          // each wheel's strip (the dash: the number can't be had)
+    var visits = null;                                    // not known yet
+    var stored = function (k, v) {
+      try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (err) {}
+      return null;
+    };
+    var wheels = drawer.querySelector('.counter-digits');
+    var last = parseInt(stored('qz-visits'), 10);
+    if (last === last) visits = last;                     // (what it said last time, until the answer comes)
+
+    var setWheels = function (text) {
+      while (wheels.children.length < text.length) {
+        var w = document.createElement('i'), strip = document.createElement('b');
+        FIGURES.split('').forEach(function (c) { var s = document.createElement('span'); s.textContent = c; strip.appendChild(s); });
+        w.appendChild(strip); wheels.insertBefore(w, wheels.firstChild);
+      }
+      var pad = wheels.children.length - text.length;
+      Array.prototype.forEach.call(wheels.children, function (w, i) {
+        var c = i < pad ? '0' : text.charAt(i - pad), strip = w.firstChild;
+        strip.style.transitionDelay = ((wheels.children.length - 1 - i) * 0.07) + 's';      // the units wheel first
+        strip.style.transform = 'translateY(' + (-FIGURES.indexOf(c) * 1.2) + 'em)';
+      });
+    };
+    var blank = function (c) { var z = ''; while (z.length < Math.max(WHEELS, wheels.children.length)) z += c; return z; };
+    var showVisits = function () {
+      if (!drawer.classList.contains('is-open')) return;
+      var text = visits === null ? blank('-') : String(visits);
+      while (text.length < WHEELS) text = '0' + text;
+      setWheels(text);
+      drawer.setAttribute('aria-label', 'Desk drawer, open: ' + (visits === null ? 'the visitor counter is not working just now' : visits + ' visitors so far') + '. Press to close it');
+    };
+    setWheels(blank('0'));
+
+    if (window.fetch) fetch(VISITS_URL)
+      .then(function (r) { return r.status === 404 ? { count: '0' } : r.ok ? r.json() : Promise.reject(); })     // (404: nothing counted yet)
+      .then(function (d) {
+        var n = parseInt(String(d.count).replace(/\D/g, ''), 10);      // (it comes written out, as in "1,234")
+        if (n !== n) return;
+        visits = n + VISITS_BEFORE;
+        stored('qz-visits', String(visits));
+        showVisits();
+      })
+      .catch(function () {});
+
+    var slideOpen = new Audio('sounds/drawer-open.wav'), slideShut = new Audio('sounds/drawer-close.wav');
+    slideOpen.preload = slideShut.preload = 'auto';
+    var drawerSound = function (snd) {
+      slideOpen.pause(); slideShut.pause();
+      try { snd.currentTime = 0; } catch (err) {}
+      snd.volume = 0.5;
+      var p = snd.play(); if (p && p.catch) p.catch(function () {});
+    };
+    var drawerTimer = null;
+    drawer.addEventListener('click', function () {
+      var opening = drawer.classList.toggle('is-open');
+      drawer.setAttribute('aria-expanded', opening ? 'true' : 'false');
+      clearTimeout(drawerTimer);
+      if (opening) {
+        drawerSound(slideOpen);
+        drawerTimer = setTimeout(showVisits, 520);        // the wheels roll round once the counter is up
+      } else {
+        drawer.setAttribute('aria-label', 'Desk drawer: open it to see how many people have visited');
+        // the counter drops in first, then the drawer slides shut; the wheels go back to nought out of sight
+        drawerTimer = setTimeout(function () {
+          drawerSound(slideShut);
+          drawerTimer = setTimeout(function () { setWheels(blank('0')); }, 500);
+        }, reduce.matches ? 0 : 200);
+      }
+    });
+  }
+
   // the name card turns over when clicked, to the note on its back, and back again at the next click
   var nameCard = document.querySelector('.card-flip');
   if (nameCard) nameCard.addEventListener('click', function () { nameCard.classList.toggle('is-flipped'); });
